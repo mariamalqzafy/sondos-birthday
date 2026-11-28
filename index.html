@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy Birthday sondos 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Caveat:wght@600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#ec5f76;--cream:#fff6ee;--wine:#5b1526;--gold:#ffd84d}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;color:var(--wine)}
+body{background:#0b0105}
+body::before{content:"";position:fixed;inset:-15%;z-index:0;pointer-events:none;
+  background:
+   radial-gradient(ellipse 80% 70% at 62% 78%,rgba(160,16,44,.95),transparent 76%),
+   radial-gradient(ellipse 55% 50% at 88% 28%,rgba(115,9,32,.7),transparent 75%),
+   radial-gradient(ellipse 55% 50% at 25% 95%,rgba(130,11,36,.55),transparent 75%),
+   linear-gradient(160deg,#0a0104 0%,#27030f 42%,#4a0717 100%);
+  animation:nebula 70s ease-in-out infinite alternate}
+@keyframes nebula{from{transform:translate(-2%,-1%) scale(1) rotate(0)}to{transform:translate(3%,2%) scale(1.12) rotate(4deg)}}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.scene{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transform:translateY(26px) scale(.98);transition:opacity .8s,transform .8s,visibility .8s;overflow-y:auto;overflow-x:hidden}
+.scene>:first-child{margin-top:auto}.scene>:last-child{margin-bottom:auto}
+.scene.active{opacity:1;visibility:visible;transform:none}
+.script{font-family:'Caveat',cursive;font-weight:700}
+.next{font:700 22px 'Caveat',cursive;background:var(--cream);color:var(--wine);border:0;padding:8px 22px;border-radius:12px;box-shadow:0 6px 14px rgba(91,21,38,.25);cursor:pointer}
+.next.dark{background:var(--wine);color:var(--cream)}
+.card{background:var(--cream);border-radius:20px;padding:22px 24px;max-width:390px;width:100%;box-shadow:0 12px 30px rgba(91,21,38,.28);font-size:20px;line-height:1.35}
+.card h2{text-align:center;font:700 30px 'Caveat',cursive;margin-bottom:10px}
+.card p+p{margin-top:10px}
+#letterCard{width:min(94vw,580px);max-width:none;flex:none;overflow-wrap:anywhere;white-space:pre-line;line-height:1.4}
+#letterCard p{white-space:pre-line}
+#s2{padding-bottom:max(32px,env(safe-area-inset-bottom))}
+.pol{background:#fff;padding:6px 6px 22px;border-radius:3px;box-shadow:0 8px 18px rgba(91,21,38,.3)}
+.pol img,.cam-screen img,.label img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hint{font:700 26px 'Caveat',cursive;color:var(--cream);text-shadow:0 2px 6px rgba(91,21,38,.35)}
+#back,#mute{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,246,238,.85);color:var(--wine);font-size:20px;cursor:pointer;display:none}
+#back{left:12px}#mute{right:58px}
+#pics{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:5;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,246,238,.85);font-size:18px;cursor:pointer}
+#picPanel{position:fixed;inset:0;z-index:20;background:rgba(10,1,4,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#picPanel.open{display:flex}
+#picPanel .card{max-height:90vh;overflow:auto;text-align:center}
+#picPanel small{display:block;font-size:15px;line-height:1.3;margin-bottom:10px;opacity:.85}
+#thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:36vh;overflow:auto;margin-bottom:12px}
+#thumbs div{position:relative}
+#thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+#thumbs button{position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(91,21,38,.85);color:#fff;font-size:12px;cursor:pointer}
+#picPanel .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#picPanel .next{font-size:19px;padding:6px 16px;display:inline-block}
+#picPanel details{margin-top:14px;text-align:left;font-size:16px;border-top:1px solid #e9cfd2;padding-top:10px}
+#picPanel summary{cursor:pointer;font-weight:700;font-size:18px}
+#picPanel details input[type=text],#picPanel details input[type=password]{width:100%;margin:4px 0;padding:8px 10px;border:1px solid #d9b6bb;border-radius:8px;font:inherit;background:#fff;color:var(--wine)}
+#ghStatus{margin-top:8px;font-size:15px;min-height:20px;white-space:pre-line}
+#luv{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#luv span{position:absolute;font-family:'Silkscreen','Courier New',monospace;font-weight:700;color:#ffd9dd;text-shadow:0 0 6px rgba(255,90,110,.7);white-space:nowrap;opacity:0;animation:drift var(--t) linear infinite;animation-delay:var(--w)}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+@media (prefers-reduced-motion:reduce){#luv span{animation-duration:90s}}
+/* ---------- scene 1: envelope ---------- */
+.stage{position:relative;width:min(88vw,380px);height:min(88vw,380px);display:flex;align-items:center;justify-content:center}
+.stage .pol{position:absolute;width:30%}
+.env{position:relative;width:62%;aspect-ratio:1.4;perspective:800px;cursor:pointer}
+.env>*{position:absolute;inset:0}
+.env-back{background:#f6b8c4;border-radius:8px}
+.tulips{display:flex;align-items:flex-end;justify-content:center;font-size:clamp(34px,11vw,52px);transform:translateY(20%);transition:transform 1s .5s;z-index:2;pointer-events:none}
+.tulips span:nth-child(1){transform:rotate(-12deg)}.tulips span:nth-child(3){transform:rotate(12deg)}.tulips span:nth-child(2){margin-bottom:12%}
+.env-front{background:linear-gradient(#fbd0d9,#f5a9b8);clip-path:polygon(0 26%,50% 62%,100% 26%,100% 100%,0 100%);border-radius:0 0 8px 8px;z-index:3}
+.flap{background:linear-gradient(#f9c3cf,#f08fa3);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;z-index:4;transition:transform .9s}
+.env.open .flap{transform:rotateX(180deg);z-index:1;transition:transform .9s,z-index 0s .45s}
+.env.open .tulips{transform:translateY(-38%)}
+/* ---------- scene 2: countdown ---------- */
+.cd{display:flex;gap:14px;color:#fff;text-align:center;text-shadow:0 3px 10px rgba(91,21,38,.35)}
+.cd b{display:block;font:700 clamp(44px,15vw,66px)/1 'Cormorant Garamond',serif}
+.cd small{font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.cd-title{font:700 34px 'Caveat',cursive;color:#fff;text-shadow:0 2px 8px rgba(91,21,38,.35);text-align:center}
+.big-emoji{font-size:64px}
+/* ---------- scene 4: camera ---------- */
+.cam{position:relative;width:min(80vw,300px);aspect-ratio:1.55;border-radius:14px;background:linear-gradient(145deg,#f1f1f1,#a9a9ad);box-shadow:0 12px 26px rgba(91,21,38,.35);display:flex;align-items:center;gap:6%;padding:6%}
+.cam-screen{width:58%;border:5px solid #333;border-radius:6px;overflow:hidden}
+.lens{flex:1;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#0b1020 0 22%,#2a3b66 30%,#111 40%,#cfcfd4 45% 55%,#777 60%)}
+.cam::before{content:"";position:absolute;top:-7px;left:14%;width:16%;height:9px;background:#8d8d92;border-radius:4px 4px 0 0}
+.cam::after{content:"Memories";position:absolute;left:8%;top:2%;font:700 11px 'Caveat';color:#555}
+.strip{display:flex;justify-content:center;width:100%;max-width:400px}
+.strip .pol{width:21%;margin:0 -2%}
+.strip .pol:nth-child(odd){transform:rotate(-5deg)}.strip .pol:nth-child(even){transform:rotate(4deg) translateY(6px)}
+.txt{max-width:360px;text-align:center;color:var(--cream);font-size:20px;line-height:1.35;text-shadow:0 1px 4px rgba(91,21,38,.4)}
+/* ---------- scene 5: turntable ---------- */
+.disc{position:absolute;left:-20%;top:4%;width:min(55vw,250px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#121212 0 2px,#212121 2px 4px);box-shadow:0 10px 24px rgba(0,0,0,.35);z-index:-1}
+.disc::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#b98a52}
+.deck{position:relative;width:min(78vw,310px);aspect-ratio:1/.92;border-radius:12px;background:linear-gradient(145deg,#f3f3f3,#b5b5b9);box-shadow:0 14px 28px rgba(91,21,38,.4)}
+.platter{position:absolute;left:4%;top:50%;width:80%;aspect-ratio:1;margin-top:-40%;border-radius:50%;background:repeating-radial-gradient(#101010 0 2px,#1f1f1f 2px 4px);animation:spin 4s linear infinite;animation-play-state:paused}
+.playing .platter{animation-play-state:running}
+.label{position:absolute;inset:32%;border-radius:50%;overflow:hidden;border:3px solid #e9c9a0}
+.label img{height:100%}
+.arm{position:absolute;top:7%;right:7%;width:6px;height:50%;background:linear-gradient(#eee,#8e8e92);border-radius:4px;transform-origin:top center;transform:rotate(-10deg);transition:transform .9s}
+.arm::before{content:"";position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;background:#d6d6da;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.playing .arm{transform:rotate(24deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#trk{font:700 28px 'Caveat',cursive;color:#fff;text-shadow:0 2px 6px rgba(91,21,38,.4);text-align:center;max-width:90vw}
+.ctrl{display:flex;gap:12px}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--cream);color:var(--wine);font-size:20px;cursor:pointer;box-shadow:0 4px 10px rgba(91,21,38,.25)}
+#list{width:100%;max-width:370px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:6px;background:rgba(255,246,238,.92);border-radius:12px;padding:5px 8px;font-size:17px}
+.row.on{background:#fff;outline:2px solid var(--gold)}
+.row .nm{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;background:none;border:0;font:inherit;color:var(--wine);cursor:pointer;padding:6px 2px}
+.row button,.row label{width:32px;height:32px;border-radius:8px;border:0;background:#f7d3da;color:var(--wine);font-size:15px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.status{color:var(--cream);font-size:15px;min-height:18px;text-align:center}
+/* ---------- scene 6: heart ---------- */
+.heart{position:relative;width:min(92vw,62vh,430px);aspect-ratio:1}
+.hp{position:absolute;width:17%;transform:translate(-50%,-50%) rotate(var(--r));padding:3px 3px 12px}
+.scene.active .hp{animation:pop .7s backwards;animation-delay:var(--d)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.2)}}
+.fp{position:absolute;left:50%;top:48%;width:36%;transform:translate(-50%,-50%);opacity:.85}
+.end{font:700 36px 'Caveat',cursive;color:#fff;text-shadow:0 2px 8px rgba(91,21,38,.4);text-align:center}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div id="luv"></div>
+<button id="back" aria-label="back">‹</button>
+<button id="mute" aria-label="music">♪</button>
+<button id="pics" aria-label="my photos" title="Upload photos">🖼</button>
+<div id="picPanel"><div class="card">
+  <h2>My photos 🖼</h2>
+  <small id="picInfo"></small>
+  <div id="thumbs"></div>
+  <div class="btns">
+    <label class="next dark">+ Add photos<input id="picIn" type="file" accept="image/*" multiple hidden></label>
+    <button class="next" id="picReset">Reset</button>
+    <button class="next" id="picClose">Done</button>
+  </div>
+  <details id="gh"><summary>🌍 Publish for everyone (GitHub)</summary>
+    <small>Photos &amp; songs you add here stay on <b>this device</b> only. Publish them to your GitHub repo and everyone who opens the link will see them (the site updates in about a minute).</small>
+    <input id="ghUser" type="text" placeholder="GitHub username" autocomplete="off">
+    <input id="ghRepo" type="text" placeholder="repository name" autocomplete="off">
+    <input id="ghBranch" type="text" placeholder="branch (default: main)" autocomplete="off">
+    <input id="ghToken" type="password" placeholder="access token (see README)" autocomplete="off">
+    <label><input id="ghRemember" type="checkbox"> remember on this device</label>
+    <div class="btns" style="margin-top:8px"><button class="next" id="ghTest">Test connection</button><button class="next dark" id="ghGo">Publish</button></div>
+    <div id="ghStatus"></div>
+  </details>
+</div></div>
+
+<!-- 1. ENVELOPE -->
+<section class="scene active" id="s0">
+  <div class="hint">tap the envelope 💌</div>
+  <div class="stage">
+    <div class="pol" style="left:0;top:4%;transform:rotate(-8deg)" data-photo="0"></div>
+    <div class="pol" style="left:2%;bottom:6%;transform:rotate(7deg)" data-photo="1"></div>
+    <div class="pol" style="right:0;bottom:12%;transform:rotate(-5deg)" data-photo="2"></div>
+    <div class="env" id="env">
+      <div class="env-back"></div>
+      <div class="tulips"><span>🌷</span><span>🌷</span><span>🌷</span></div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+    </div>
+  </div>
+  <button class="next" data-go="1">Next &gt;&gt;</button>
+</section>
+
+<!-- 2. COUNTDOWN -->
+<section class="scene" id="s1">
+  <div class="cd-title" id="cdTitle"></div>
+  <div class="cd" id="cd">
+    <div><b id="d">0</b><small>days</small></div><div><b id="h">00</b><small>hours</small></div>
+    <div><b id="m">00</b><small>minutes</small></div><div><b id="s">00</b><small>seconds</small></div>
+  </div>
+  <div class="big-emoji">🎂🎈</div>
+  <button class="next" data-go="2">Next &gt;&gt;</button>
+</section>
+
+<!-- 3. LETTER -->
+<section class="scene" id="s2">
+  <div class="card" id="letterCard"><h2 id="letterTitle" dir="auto"></h2><div id="letter"></div></div>
+  <button class="next" data-go="3">Next &gt;&gt;</button>
+</section>
+
+<!-- 4. CAMERA + STRIP -->
+<section class="scene" id="s3">
+  <div class="cam"><div class="cam-screen" data-photo="3"></div><div class="lens"></div></div>
+  <div class="strip">
+    <div class="pol" data-photo="4"></div><div class="pol" data-photo="5"></div><div class="pol" data-photo="6"></div>
+    <div class="pol" data-photo="7"></div><div class="pol" data-photo="8"></div>
+  </div>
+  <div class="txt" id="collection"></div>
+  <button class="next dark" data-go="4">Next &gt;&gt;</button>
+</section>
+
+<!-- 5. TURNTABLE -->
+<section class="scene" id="s4">
+  <div class="disc"></div>
+  <div class="deck" id="deck">
+    <div class="platter"><div class="label" data-photo="9"></div></div>
+    <div class="arm"></div>
+  </div>
+  <div id="trk">—</div>
+  <div class="ctrl">
+    <button id="prev" aria-label="previous">⏮</button><button id="pp" aria-label="play">▶</button><button id="nx" aria-label="next">⏭</button>
+  </div>
+  <div id="list"></div>
+  <div class="status" id="status"></div>
+  <button class="next" data-go="5">Last part &gt;&gt;</button>
+</section>
+
+<!-- 6. HEART -->
+<section class="scene" id="s5">
+  <div class="heart" id="heart">
+    <svg class="fp" id="fp" viewBox="0 0 100 100" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.4"></svg>
+  </div>
+  <div class="end" id="end"></div>
+  <button class="next dark" data-go="0">Replay ♡</button>
+</section>
+
+<script>
+/* ================================================================
+   ✏️ EDIT HERE — everything you need to customize is in CONFIG
+   ================================================================ */
+const CONFIG = {
+  name: "Babe",
+  age: 22,
+  birthday: "2004-11-28T00:00:00",        // YYYY-MM-DDTHH:MM:SS (the countdown target)
+  letterTitle: "Happy birthday MY SONDOSAAAA 🤍",
+  letter: [   // each line in quotes = one paragraph. Write as much as you like — the card grows (use \n for a line break inside a paragraph)
+    "I,m soryy i,m late as always but i was hoping to make u smth meaningful as u deserve i didnt want it to be just a nboring message i wanted to put an iffort in it i do really reaaalllyyy love u i care about you so fucking much u dont know how much of a lovely person u are to me u,re the only person in the entire universe who knows me 100% without hate me or feeling dissapointing in meee :( .",
+    "Thank you my one and only for being such a special part of my life since i was a teenager till i grew up . I'm grateful for every minute u spent with me and every memory u shared with me , every laugh , and every memory we've made together i luvluvluvluvluv uuuuuuuuuuuuuuuuuu AHAHAHAHAHAHAHAHAHAHAHAH.",
+    "I HOPPEEEEEE YoU Enjoy your day mymymymyyy one and only sandosaaaa , happy birthday my love ! You deserve all the happiness in dis entire universe and i hope we know each other for another 5 years my ONE AND ONLY NANA TO ME ONE AND ONLY HACHI :( ."
+  ],
+  collection: " our photos together arararara i hate distance smsms :( , AND DONT FORGET THE TICKETS PHOTOS TOOOOOOO HEHEHEHEHE . IK WE ONLY MET LIKE TWO SINGLE TIMES TILL NOW BUTTTT THEY MEAN SMSMSM TO ME EVEN THO I HATE DISTANCE I STILL LOVE YOU AND LOVE EVERYTHING WE HAVE BETWEEN US U,RE LIKE AN ANGEL WHO SENT TO ME TO TAKE CARE OF ME AND COMFORTING ME I SEE U IN THE EYES OF MINE LIKE AN LOVER , HOMIE , MOTHER , SIS , U,RE EVERY SINGLE GOOD THING IN MY LIFE MY OAO :( ♡",
+  ending: "Happy birthday sondoosaaaa , I love you 🤍",
+  floatText: "me luv u",                 // the little words drifting in the background ("" to turn off)
+
+  // Photos: put them in the /images folder with these names.
+  // Add or remove names freely (the site repeats them if you have fewer than needed).
+  photos: [
+    "images/1.jpg","images/2.jpg","images/3.jpg","images/4.jpg","images/5.jpg",
+    "images/6.jpg","images/7.jpg","images/8.jpg","images/9.jpg","images/10.jpg",
+    "images/11.jpg","images/12.jpg"
+  ],
+
+  // Songs: put up to 3 files in the /music folder (mp3 / mp4 / m4a / wav / ogg).
+  songs: [
+    { title: "Song 1", src: "music/song1.mp3" },
+    { title: "Song 2", src: "music/song2.mp3" },
+    { title: "Song 3", src: "music/song3.mp3" }
+  ]
+};
+/* ================================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- photos (with a pretty placeholder if a file is missing) ---------- */
+const P = CONFIG.photos;
+let user = [];                                    // photos added from the page: [{blob, url}]
+const ph = i => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd1d9"/><stop offset="1" stop-color="#f58a9a"/></linearGradient></defs><rect width="100" height="100" fill="url(#g)"/><text x="50" y="58" font-size="26" text-anchor="middle" fill="#fff" font-family="sans-serif">♡ ${i % P.length + 1}</text></svg>`);
+function photo(i) {
+  const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.dataset.i = i;
+  im.onerror = () => { im.onerror = null; im.src = ph(i); };
+  im.src = srcFor(i);
+  return im;
+}
+document.querySelectorAll('[data-photo]').forEach(el => el.appendChild(photo(+el.dataset.photo)));
+
+/* ---------- upload photos from the page (saved in this browser) ---------- */
+const MAX_PHOTOS = 30;
+function srcFor(i) { return user.length ? user[i % user.length].url : P[i % P.length]; }
+function refreshPhotos() {
+  document.querySelectorAll('img[data-i]').forEach(im => {
+    const i = +im.dataset.i;
+    im.onerror = () => { im.onerror = null; im.src = ph(i); };
+    im.src = srcFor(i);
+  });
+  renderThumbs();
+}
+const openDB = () => new Promise((res, rej) => {
+  const r = indexedDB.open('bday-photos', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('p');
+  r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+});
+async function persist() { try { (await openDB()).transaction('p', 'readwrite').objectStore('p').put(user.map(u => u.blob), 'all'); } catch (e) {} }
+async function restore() {
+  try {
+    const rq = (await openDB()).transaction('p').objectStore('p').get('all');
+    rq.onsuccess = () => { (rq.result || []).forEach(b => user.push({ blob: b, url: URL.createObjectURL(b) })); if (user.length) refreshPhotos(); };
+  } catch (e) {}
+}
+async function shrink(file) {                     // resize big phone photos so the page stays fast
+  const bmp = await createImageBitmap(file), k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+}
+function renderThumbs() {
+  $('thumbs').innerHTML = user.map((u, i) => `<div><img src="${u.url}" alt=""><button data-rm="${i}" aria-label="remove">✕</button></div>`).join('');
+  $('picInfo').textContent = user.length
+    ? `${user.length} photo${user.length > 1 ? 's' : ''} added. If the site needs more, they repeat. Saved on this device only — for everyone who opens the link, put the photos in the /images folder.`
+    : 'No photos added yet — the site shows the files from the /images folder (or pink placeholders). Tap “Add photos” to pick from your gallery.';
+}
+$('pics').onclick = () => $('picPanel').classList.add('open');
+$('picClose').onclick = () => $('picPanel').classList.remove('open');
+$('picPanel').onclick = e => { if (e.target === $('picPanel')) $('picPanel').classList.remove('open'); };
+$('picIn').onchange = async e => {
+  const files = [...e.target.files].filter(f => f.type.startsWith('image/') || /\.(heic|heif)$/i.test(f.name));
+  let failed = 0;
+  for (const f of files) {
+    if (user.length >= MAX_PHOTOS) break;
+    try { const b = await shrink(f); user.push({ blob: b, url: URL.createObjectURL(b) }); } catch (err) { failed++; }
+  }
+  e.target.value = '';
+  await persist(); refreshPhotos();
+  if (failed) $('picInfo').textContent += ` (${failed} file${failed > 1 ? 's' : ''} couldn't be read — try JPG/PNG)`;
+};
+$('thumbs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  URL.revokeObjectURL(user[+b.dataset.rm].url); user.splice(+b.dataset.rm, 1); persist(); refreshPhotos();
+};
+$('picReset').onclick = () => { user.forEach(u => URL.revokeObjectURL(u.url)); user = []; persist(); refreshPhotos(); };
+renderThumbs(); restore();
+
+/* ---------- texts ---------- */
+$('letterTitle').textContent = CONFIG.letterTitle;
+{
+  const paras = Array.isArray(CONFIG.letter) ? CONFIG.letter : [String(CONFIG.letter)];
+  $('letter').innerHTML = paras.map(t => `<p dir="auto">${esc(t)}</p>`).join('');
+  // the card grows with the text; the font shrinks gently for very long messages
+  const n = paras.join('').length;
+  $('letterCard').style.fontSize = (n < 350 ? 22 : n < 700 ? 20 : n < 1200 ? 18 : n < 2000 ? 16 : 14.5) + 'px';
+}
+$('collection').textContent = CONFIG.collection;
+$('end').textContent = CONFIG.ending;
+
+/* ---------- countdown ---------- */
+const target = new Date(CONFIG.birthday).getTime();
+function tick() {
+  let t = target - Date.now();
+  if (t <= 0) { $('cdTitle').textContent = `It's your day! You're ${CONFIG.age} 🎉`; ['d','h','m','s'].forEach(k => $(k).textContent = '0'); return; }
+  $('cdTitle').textContent = `you're turning ${CONFIG.age}, ${CONFIG.name}!`;
+  const S = Math.floor(t / 1000);
+  $('d').textContent = Math.floor(S / 86400);
+  $('h').textContent = String(Math.floor(S % 86400 / 3600)).padStart(2, '0');
+  $('m').textContent = String(Math.floor(S % 3600 / 60)).padStart(2, '0');
+  $('s').textContent = String(S % 60).padStart(2, '0');
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- heart of polaroids ---------- */
+(() => {
+  const N = 16, box = $('heart');
+  for (let i = 0; i < N; i++) {
+    const t = i / N * Math.PI * 2;
+    const x = 16 * Math.sin(t) ** 3;
+    const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+    const el = document.createElement('div');
+    el.className = 'pol hp';
+    el.style.left = (50 + x * 2.6) + '%';
+    el.style.top = (43 - y * 2.55) + '%';
+    el.style.setProperty('--r', ((i * 37 % 21) - 10) + 'deg');
+    el.style.setProperty('--d', (i * 90) + 'ms');
+    el.appendChild(photo(i + 3));
+    box.appendChild(el);
+  }
+  let s = '';
+  for (let k = 1; k >= 0.2; k -= 0.2) s += `<path vector-effect="non-scaling-stroke" transform="translate(50 52) scale(${k.toFixed(2)}) translate(-50 -52)" d="M50 88C10 58 6 32 24 22C36 16 46 22 50 32C54 22 64 16 76 22C94 32 90 58 50 88Z"/>`;
+  $('fp').innerHTML = s;
+})();
+
+/* ---------- scene navigation ---------- */
+const scenes = [...document.querySelectorAll('.scene')];
+let at = 0;
+function show(n) {
+  at = n;
+  scenes.forEach((s, i) => s.classList.toggle('active', i === n));
+  $('back').style.display = n > 0 ? 'block' : 'none';
+  $('mute').style.display = n > 0 ? 'block' : 'none';
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(+b.dataset.go));
+$('back').onclick = () => show(Math.max(0, at - 1));
+
+/* ---------- envelope (first tap also unlocks music) ---------- */
+$('env').onclick = () => {
+  const e = $('env');
+  if (!e.classList.contains('open')) { e.classList.add('open'); if (!playing) play(); }
+  else show(1);
+};
+
+/* ---------- music player ---------- */
+const audio = new Audio(); audio.preload = 'auto';
+const FILE_TYPES = 'audio/*,video/mp4,video/*,.mp3,.mp4,.m4a,.wav,.ogg,.aac';
+let slots = CONFIG.songs.slice(0, 3).map(s => ({ ...s }));
+while (slots.length < 3) slots.push({ title: 'Add a song ' + (slots.length + 1), src: '' });
+let order = [0, 1, 2], pos = 0, playing = false, errs = 0;
+const cur = () => slots[order[pos]];
+
+function load() {
+  const s = cur();
+  if (s.src) audio.src = s.src; else { audio.removeAttribute('src'); audio.load(); }
+  $('trk').textContent = s.title; render();
+}
+function ui() {
+  $('deck').classList.toggle('playing', playing);
+  $('pp').textContent = playing ? '⏸' : '▶';
+  $('mute').textContent = playing ? '♪' : '🔇';
+}
+function play() {
+  if (!cur().src) { $('status').textContent = 'No song here yet — tap ⬆ to upload one ♡'; return; }
+  audio.play().then(() => { playing = true; $('status').textContent = ''; ui(); }).catch(() => { playing = false; ui(); });
+}
+function pause() { audio.pause(); playing = false; ui(); }
+function step(d) {
+  const was = playing;
+  for (let i = 0; i < 3; i++) { pos = (pos + d + 3) % 3; if (cur().src) break; }
+  load(); if (was || d === 0) play();
+}
+audio.onended = () => { playing = true; step(1); };
+audio.oncanplay = () => { errs = 0; };
+audio.onerror = () => {
+  if (!cur().src) return;
+  if (++errs < 4) { if (playing) step(1); }
+  else { pause(); $('status').textContent = "Couldn't play the files — check the names in /music, or upload from here ⬆"; }
+};
+$('pp').onclick = () => playing ? pause() : play();
+$('mute').onclick = () => playing ? pause() : play();
+$('nx').onclick = () => step(1);
+$('prev').onclick = () => step(-1);
+
+function render() {
+  $('list').innerHTML = order.map((si, p) => `
+    <div class="row ${p === pos ? 'on' : ''}">
+      <button class="nm" data-a="sel" data-p="${p}">${p === pos ? '♪' : p + 1}&nbsp; ${esc(slots[si].title)}</button>
+      <button data-a="up" data-p="${p}" ${p === 0 ? 'disabled style="opacity:.35"' : ''}>↑</button>
+      <button data-a="dn" data-p="${p}" ${p === 2 ? 'disabled style="opacity:.35"' : ''}>↓</button>
+      <label title="Upload a song">⬆<input type="file" accept="${FILE_TYPES}" data-up="${p}" hidden></label>
+    </div>`).join('');
+}
+$('list').onclick = e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const p = +b.dataset.p, a = b.dataset.a;
+  if (a === 'sel') { pos = p; load(); play(); return; }
+  const q = a === 'up' ? p - 1 : p + 1;
+  [order[p], order[q]] = [order[q], order[p]];
+  if (pos === p) pos = q; else if (pos === q) pos = p;
+  render();
+};
+$('list').onchange = e => {
+  const f = e.target.files && e.target.files[0], p = +e.target.dataset.up;
+  if (!f) return;
+  slots[order[p]] = { title: f.name.replace(/\.[^.]+$/, ''), src: URL.createObjectURL(f), file: f };
+  if (p === pos) { load(); play(); } else render();
+};
+load(); ui();
+
+
+/* ---------- floating words in the background ---------- */
+(() => {
+  const box = $('luv'); if (!CONFIG.floatText) return;
+  const N = Math.round(Math.min(26, Math.max(12, innerWidth * innerHeight / 30000)));
+  for (let i = 0; i < N; i++) {
+    const s = document.createElement('span');
+    s.textContent = CONFIG.floatText;
+    s.style.left = (Math.random() * 90) + '%';
+    s.style.top = (Math.random() * 95) + '%';
+    s.style.fontSize = (9 + Math.random() * 9) + 'px';
+    s.style.setProperty('--o', (.35 + Math.random() * .55).toFixed(2));
+    s.style.setProperty('--t', (22 + Math.random() * 28).toFixed(1) + 's');
+    s.style.setProperty('--w', (-Math.random() * 40).toFixed(1) + 's');
+    s.style.setProperty('--dx', ((Math.random() - .5) * 90).toFixed(0) + 'px');
+    s.style.setProperty('--dy', ((Math.random() - .5) * 70).toFixed(0) + 'px');
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- slowly moving neon space stars ---------- */
+(() => {
+  const c = $('stars'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;
+  const COLORS = ['255,255,255','255,255,255','255,250,235','255,221,77','255,221,77'];
+  let W, H, S = [];
+  const mk = () => {
+    const z = Math.random();                 // depth: 0 = far/slow, 1 = near/faster
+    const big = z > .86;
+    return { x: Math.random() * W, y: Math.random() * H,
+      r: big ? Math.random() * .9 + 1.3 : .3 + z * .9,
+      vx: (Math.random() - .5) * .05 * calm * (.4 + z),
+      vy: -(Math.random() * .08 + .02) * calm * (.4 + z * 1.4),
+      p: Math.random() * 6.28, f: Math.random() * .025 + .006,
+      col: COLORS[Math.floor(Math.random() * COLORS.length)], big, sp: big && Math.random() < .6 };
+  };
+  const size = () => {
+    W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Array.from({ length: Math.round(W * H / 4200) }, mk);
+  };
+  const draw = () => {
+    x.clearRect(0, 0, W, H);
+    for (const s of S) {
+      s.x += s.vx; s.y += s.vy; s.p += s.f;
+      if (s.y < -8) { s.y = H + 8; s.x = Math.random() * W; }
+      if (s.x < -8) s.x = W + 8; if (s.x > W + 8) s.x = -8;
+      const a = .5 + .5 * Math.sin(s.p);
+      // neon halo
+      const g = x.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * (s.big ? 7 : 4));
+      g.addColorStop(0, `rgba(${s.col},${a * (s.big ? .5 : .16)})`); g.addColorStop(1, `rgba(${s.col},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(s.x, s.y, s.r * (s.big ? 7 : 4), 0, 6.283); x.fill();
+      // bright core
+      x.fillStyle = `rgba(${s.col},${.35 + a * .65})`;
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 6.283); x.fill();
+      if (s.sp) {
+        x.strokeStyle = `rgba(${s.col},${a * .85})`; x.lineWidth = .8; x.beginPath();
+        x.moveTo(s.x - s.r * 5, s.y); x.lineTo(s.x + s.r * 5, s.y);
+        x.moveTo(s.x, s.y - s.r * 5); x.lineTo(s.x, s.y + s.r * 5); x.stroke();
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  addEventListener('resize', size); size(); draw();
+})();
+
+/* ---------- publish to GitHub (so uploads show for everyone) ---------- */
+(() => {
+  const saved = JSON.parse(localStorage.getItem('gh') || '{}');
+  $('ghUser').value = saved.user || ''; $('ghRepo').value = saved.repo || '';
+  $('ghBranch').value = saved.branch || ''; $('ghToken').value = saved.token || '';
+  $('ghRemember').checked = !!saved.token;
+  const b64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+  async function put(cfg, path, blob) {
+    const url = `https://api.github.com/repos/${cfg.user}/${cfg.repo}/contents/${path}`;
+    const H = { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json' };
+    let sha; const g = await fetch(`${url}?ref=${encodeURIComponent(cfg.branch)}`, { headers: H });
+    if (g.ok) sha = (await g.json()).sha;
+    else if (g.status !== 404) throw new Error(g.status === 401 || g.status === 403 ? 'Token rejected — check it has Contents: Read and write for this repo.' : `GitHub error ${g.status} — check username / repo / branch.`);
+    const r = await fetch(url, { method: 'PUT', headers: H, body: JSON.stringify({ message: 'update ' + path, content: await b64(blob), branch: cfg.branch, sha }) });
+    if (!r.ok) throw new Error(`Upload failed (${r.status}) for ${path}`);
+  }
+  const json = o => new Blob([JSON.stringify(o)], { type: 'application/json' });
+  const netMsg = e => e instanceof TypeError
+    ? "Can't reach api.github.com from this browser (\"" + e.message + "\"). Check: internet / VPN / DNS, an ad-blocker or Brave Shields, or try mobile data. Then press “Test connection”."
+    : e.message;
+  $('ghTest').onclick = async () => {
+    const st = $('ghStatus'), u = $('ghUser').value.trim(), r = $('ghRepo').value.trim(), t = $('ghToken').value.replace(/[^\x21-\x7e]/g, '');
+    if (!u || !r || !t) { st.textContent = 'Fill in username, repo and token first.'; return; }
+    st.textContent = 'Testing…';
+    try {
+      const res = await fetch(`https://api.github.com/repos/${u}/${r}`, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } });
+      if (res.ok) { const j = await res.json(); st.textContent = '✅ Connected to ' + j.full_name + (j.permissions ? (j.permissions.push ? ' — write access OK.' : ' — but this token has NO write access (set Contents: Read and write).') : '.'); }
+      else if (res.status === 401) st.textContent = '⚠️ GitHub rejected the token (401). Copy it again, or create a new one.';
+      else if (res.status === 404) st.textContent = '⚠️ Repo not found (404). Check the username and repo spelling, and that the token was given access to THIS repo.';
+      else st.textContent = '⚠️ GitHub answered ' + res.status + '.';
+    } catch (e) { st.textContent = '⚠️ ' + netMsg(e); }
+  };
+  $('ghGo').onclick = async () => {
+    const st = $('ghStatus');
+    const cfg = { user: $('ghUser').value.trim(), repo: $('ghRepo').value.trim(), branch: $('ghBranch').value.trim() || 'main', token: $('ghToken').value.replace(/[^\x21-\x7e]/g, '') };   // strips hidden / non-ASCII characters from a pasted token
+    if (!cfg.user || !cfg.repo || !cfg.token) { st.textContent = 'Fill in username, repo and token first.'; return; }
+    if ($('ghRemember').checked) localStorage.setItem('gh', JSON.stringify(cfg)); else localStorage.removeItem('gh');
+    const upSongs = slots.map((s, i) => s.file ? i : -1).filter(i => i >= 0), reordered = order.join() !== '0,1,2';
+    if (!user.length && !upSongs.length && !reordered) { st.textContent = 'Nothing new to publish — add photos or songs first.'; return; }
+    $('ghGo').disabled = true; const v = Date.now();
+    try {
+      if (user.length) {
+        for (let i = 0; i < user.length; i++) { st.textContent = `Uploading photo ${i + 1} / ${user.length}…`; await put(cfg, `images/${i + 1}.jpg`, user[i].blob); }
+        st.textContent = 'Saving photo list…'; await put(cfg, 'photos.json', json({ count: user.length, v }));
+      }
+      if (upSongs.length || reordered) {
+        for (const i of upSongs) {
+          const ext = (slots[i].file.name.match(/\.(\w+)$/) || [, 'mp3'])[1].toLowerCase();
+          st.textContent = `Uploading song ${i + 1}… (big files take a moment)`;
+          slots[i].path = `music/song${i + 1}.${ext}`; await put(cfg, slots[i].path, slots[i].file);
+        }
+        const songs = order.map(si => ({ title: slots[si].title, src: slots[si].path || String(slots[si].src).split('?')[0] }))
+          .filter(x => x.src && !x.src.startsWith('blob:'));
+        st.textContent = 'Saving song list…'; await put(cfg, 'music.json', json({ songs, v }));
+      }
+      st.textContent = '✅ Published! GitHub Pages needs about 1–2 minutes to update. Then open the link on another device (hard refresh) to check.';
+    } catch (e) { st.textContent = '⚠️ ' + netMsg(e); }
+    $('ghGo').disabled = false;
+  };
+})();
+
+/* ---------- load the published photo / song lists (what everyone else sees) ---------- */
+(async () => {
+  const bust = '?t=' + Date.now();
+  try {
+    const r = await fetch('photos.json' + bust);
+    if (r.ok) { const m = await r.json(); if (m.count > 0) { P.length = 0; for (let i = 1; i <= m.count; i++) P.push(`images/${i}.jpg?v=${m.v}`); refreshPhotos(); } }
+  } catch (e) {}
+  try {
+    const r = await fetch('music.json' + bust);
+    if (r.ok) {
+      const m = await r.json(), s = (m.songs || []).slice(0, 3).map(x => ({ title: x.title, src: x.src + '?v=' + m.v }));
+      while (s.length < 3) s.push({ title: 'Add a song ' + (s.length + 1), src: '' });
+      slots = s; order = [0, 1, 2]; pos = 0; load();
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
